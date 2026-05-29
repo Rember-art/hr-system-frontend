@@ -1,6 +1,6 @@
 import './App.css';
 import React, { useState } from 'react';
-import axios from 'axios';
+import request from '../untils/request';
 import { Routes, Route, useNavigate,useParams  } from 'react-router-dom';
 
 
@@ -13,7 +13,7 @@ function EmployeeDetail() {
 
    React.useEffect(() => {
     // 用 id 调用后端API，获取该员工的信息
-    axios.get(`http://localhost:8082/api/employees/${id}`)
+    request.get(`/api/employees/${id}`)
       .then((res) => {
         setEmployee(res.data.data);
       });
@@ -21,7 +21,7 @@ function EmployeeDetail() {
 
     //修改（修改员工信息）
   const handleSave = () => {
-  axios.put(`http://localhost:8082/api/employees/${employee.empId}`, employee)
+  request.put(`/api/employees/${employee.empId}`, employee)
     .then((res) => {
       alert('保存しました！');
     });

@@ -1,7 +1,7 @@
 import './App.css';
 import React, { useState } from 'react';
-import axios from 'axios';
 import { Routes, Route, useNavigate,useParams  } from 'react-router-dom';
+import request from '../untils/request';
 
 
 function EmployeeList () {
@@ -14,7 +14,7 @@ function EmployeeList () {
 
   // 页面加载时从API获取数据
   React.useEffect(() => {
-    axios.get('http://localhost:8082/api/employees')
+     request.get('/api/employees')
       .then((res) => {
         setEmployeeList(res.data.data);
       });
@@ -26,7 +26,7 @@ function EmployeeList () {
    const params = {};
       if(searchName) params.name = searchName;
       if(searchDept) params.department=searchDept;
-  axios.get('http://localhost:8082/api/employees',{params})
+  request.get('/api/employees',{params})
     .then((res) => {
       setEmployeeList(res.data.data);
     });

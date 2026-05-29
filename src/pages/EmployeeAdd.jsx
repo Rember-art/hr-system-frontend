@@ -1,6 +1,6 @@
 import './App.css';
 import React, { useState } from 'react';
-import axios from 'axios';
+import request from '../untils/request';
 import { useNavigate } from 'react-router-dom';
 
 function EmployeeAdd(){
@@ -14,7 +14,7 @@ function EmployeeAdd(){
     });
 
     const handleAdd = () => {
-  axios.post('http://localhost:8082/api/employees', employee)
+  request.post('/api/employees', employee)
     .then((res) => {
       alert('登録しました！');
       navigate('/'); // 登録后跳回一览画面
